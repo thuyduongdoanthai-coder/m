@@ -1,0 +1,446 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TTDShop - Thế Giới Công Nghệ</title>
+	<link href="styles/default.css" rel="stylesheet" type="text/css">
+	<script src="script/taitrang.js" type="text/javascript" defer></script>
+</head>
+<body>
+	<header class="top-header">
+		<div class="top-bar">
+			<div class="left-top">
+				<div class="galaxy-nav-container">
+					<a href="#">Hệ thống showroom</a>
+					<div class="galaxy-item">Bán hàng trực tuyến</div>
+					<a href="#">Trang tin công nghệ</a>
+					<div class="galaxy-item">Tư vấn build PC</div>
+					<a href="#">Phần mềm hay</a>
+				</div>
+			</div>
+
+			<div class="right-top">
+				<a href="#" onclick="gotoAccount()">Đăng ký</a>
+				<span>|</span>
+				<a href="#" onclick="gotoAccount()">Đăng nhập</a>
+			</div>
+		</div>
+
+		<div class="main-header">
+			<div class="logo">
+				<img src="image/TTDSHOPP.png" alt="TTDShop Logo">
+			</div>
+
+			<div class="search-box">
+				<select>
+					<option>Tất cả danh mục</option>
+					<option>PC Gaming</option>
+					<option>Laptop</option>
+					<option>Linh kiện</option>
+				</select>
+				<input type="text" placeholder="Tìm kiếm sản phẩm...">
+				<button>🔍</button>
+			</div>
+
+			<div class="hotline-cart">
+				<div class="item">
+					<span class="icon">📞</span>
+					<div>
+						<p>Hotline mua hàng</p>
+						<b>098.655.2233</b>
+					</div>
+				</div>
+
+				<div class="item" onclick="goShop()" style="cursor: pointer;">
+					<span class="icon">🖥️</span>
+					<div>
+						<p>Xây dựng PC</p>
+						<b>Cấu hình PC</b>
+					</div>
+				</div>
+
+				<div class="item" onclick="showCartModal()" style="cursor: pointer;">
+					<span class="icon">🛒</span>
+					<div>
+						<p>Giỏ hàng</p>
+						<b><span id="cartCount">0</span> sản phẩm</b>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<div class="category-bar">
+			<div class="mega-dropdown">
+				<button class="menu-btn" onclick="toggleMegaMenu(event)">☰ DANH MỤC SẢN PHẨM</button>
+				
+				<div class="mega-menu-wrapper" id="megaMenuContainer">
+					
+					<div class="mega-sidebar">
+						<div class="sidebar-item active" data-target="cate-pc-gaming">PC GAMING <span class="arrow">›</span></div>
+						<div class="sidebar-item" data-target="cate-workstation">PC WORKSTATION 2D 3D <span class="arrow">›</span></div>
+						<div class="sidebar-item" data-target="cate-amd">PC AMD GAMING</div>
+						<div class="sidebar-item" data-target="cate-mini">PC MINI</div>
+						<div class="sidebar-item" data-target="cate-vanphong">PC VĂN PHÒNG</div>
+						<div class="sidebar-item" data-target="cate-linhkien">Linh kiện máy tính <span class="arrow">›</span></div>
+						<div class="sidebar-item" data-target="cate-gialap">PC GIẢ LẬP ẢO HÓA</div>
+						<div class="sidebar-item" data-target="cate-manhinh">Màn hình máy tính <span class="arrow">›</span></div>
+						<div class="sidebar-item" data-target="cate-gear">Gaming Gear <span class="arrow">›</span></div>
+						<div class="sidebar-item">Full Bộ PC Kèm Màn Hình</div>
+						<div class="sidebar-item">Loa máy tính</div>
+						<div class="sidebar-item">PC ULTRA 5 270K PLUS</div>
+						<div class="sidebar-item">PC ULTRA 5 250K PLUS</div>
+						<div class="sidebar-item">Phần mềm</div>
+						<div class="sidebar-item" data-target="cate-laptop">LAPTOP <span class="arrow">›</span></div>
+					</div>
+
+					<div class="mega-content">
+						<div class="sub-category-panel active" id="cate-pc-gaming">
+							<div class="sub-column">
+								<a href="#" class="sub-link-hot">PC GAMING GIÁ RẺ</a>
+								<a href="#" class="sub-link-hot">PC GAMING CAO CẤP</a>
+							</div>
+							<div class="sub-column">
+								<a href="#" class="sub-link-hot">PC STREAM GAME</a>
+							</div>
+							<div class="sub-column">
+								<a href="#" class="sub-link-hot">PC Core Ultra</a>
+							</div>
+						</div>
+
+						<div class="sub-category-panel" id="cate-workstation">
+							<div class="sub-column">
+								<a href="#" class="sub-link-hot">Workstation Intel</a>
+								<a href="#" class="sub-link-hot">Workstation Dual Xeon</a>
+							</div>
+						</div>
+						
+						<div class="sub-category-panel" id="cate-linhkien">
+							<div class="sub-column">
+								<a href="#" class="sub-link-hot">Mainboard - Bo mạch chủ</a>
+								<a href="#" class="sub-link-hot">CPU - Bộ vi xử lý</a>
+							</div>
+							<div class="sub-column">
+								<a href="#" class="sub-link-hot">VGA - Card màn hình</a>
+								<a href="#" class="sub-link-hot">RAM - Bộ nhớ trong</a>
+							</div>
+						</div>
+					</div>
+
+					<div class="mega-banner">
+						<a href="#">
+							<img src="image/maQR.jpg" alt="PC Cấu Hình Khủng Long">
+						</a>
+					</div>
+
+				</div>
+			</div>
+
+			<div class="categories">
+				<a href="#smartphone">ĐIỆN THOẠI</a>
+				<a href="#laptop">LINH KIỆN</a>
+				<a href="#smartphone">PC WORKSTATION 2D 3D</a>
+				<a href="#headphones">PC AND GAMING</a>
+				<a href="#laptop">PC VĂN PHÒNG</a>
+			</div>
+		</div>
+	</header>
+
+	<section class="hero">
+		<h1>SĂN ĐỒ CÔNG NGHỆ CHẤT TẠI TTDSHOP</h1>
+		<p>Chuyên cung cấp Điện thoại, Laptop, Phụ kiện điện tử chính hãng với giá tốt nhất thị trường.</p>
+		<button class="hero-btn" onclick="goShop()">Mua Sắm Ngay</button>
+	</section>
+
+	<main class="container">
+		
+		<h2 class="section-title" id="products-section">Sản Phẩm Nổi Bật</h2>
+		<div class="product-grid">
+			
+			<div class="product-card" id="smartphone">
+				<img src="image/iphone.jpg" alt="Smartphone" class="product-img">
+				<div class="product-info">
+					<div class="product-name">IPhone 14 Vip Pro TTD-Pro Max</div>
+					<div class="stock-status">Kho hàng: <b>1,250</b></div>
+					<div class="product-price">15.950.000 đ</div>
+					<button class="add-btn" onclick="addCart('sp01', 'IPhone 14 Vip Pro TTD-Pro Max', 15950000, 'image/iphone.jpg', 'phone')">Thêm vào giỏ hàng</button>
+				</div>
+			</div>
+
+			<div class="product-card" id="laptop">
+				<img src="image/laptop.png" alt="Laptop" class="product-img">
+				<div class="product-info">
+					<div class="product-name">Laptop Gaming ASUS TTD-Air</div>
+					<div class="stock-status">Kho hàng: <b>520</b></div>
+					<div class="product-price">23.990.000 đ</div>
+					<button class="add-btn" onclick="addCart('sp02', 'Laptop Gaming ASUS TTD-Air', 23990000, 'image/laptop.png', 'laptop')">Thêm vào giỏ hàng</button>
+				</div>
+			</div>
+
+			<div class="product-card" id="headphones">
+				<img src="image/r60inc.png" alt="Headphones" class="product-img">
+				<div class="product-info">
+					<div class="product-name">Soundcore R60i NC Không Dây Chống Ồn TTD-Audio</div>
+					<div class="stock-status">Kho hàng: <b>1,800</b></div>
+					<div class="product-price">630.000 đ</div>
+					<button class="add-btn" onclick="addCart('sp03', 'Soundcore R60i NC Không Dây Chống Ồn TTD-Audio', 630000, 'image/r60inc.png', 'accessory')">Thêm vào giỏ hàng</button>
+				</div>
+			</div>
+
+			<div class="product-card" id="mouse">
+				<img src="image/mouse.jpg" alt="mouse" class="product-img">
+				<div class="product-info">
+					<div class="product-name">Chuột InPhic có dây đèn LED có app TTD</div>
+					<div class="stock-status">Kho hàng: <b>2,000</b></div>
+					<div class="product-price">349.000 đ</div>
+					<button class="add-btn" onclick="addCart('sp04', 'Chuột InPhic có dây đèn LED có app TTD', 349000, 'image/mouse.jpg', 'accessory')">Thêm vào giỏ hàng</button>
+				</div>
+			</div>
+
+			<div class="product-card" id="fan">
+				<img src="image/fan.jpg" alt="fan" class="product-img">
+				<div class="product-info">
+					<div class="product-name">Quạt cầm tay MINI TTD</div>
+					<div class="stock-status">Kho hàng: <b>1,100</b></div>
+					<div class="product-price">259.000 đ</div>
+					<button class="add-btn" onclick="addCart('sp05', 'Quạt cầm tay MINI TTD', 259000, 'image/fan.jpg', 'accessory')">Thêm vào giỏ hàng</button>
+				</div>
+			</div>
+
+			<div class="product-card" id="mouse2">
+				<img src="image/mouse2.jpg" alt="mouse2" class="product-img">
+				<div class="product-info">
+					<div class="product-name">Chuột Logy nhỏ gọn văn phòng TTD</div>
+					<div class="stock-status">Kho hàng: <b>1,450</b></div>
+					<div class="product-price">169.000 đ</div>
+					<button class="add-btn" onclick="addCart('sp06', 'Chuột Logy nhỏ gọn văn phòng TTD', 169000, 'image/mouse2.jpg', 'accessory')">Thêm vào giỏ hàng</button>
+				</div>
+			</div>
+		</div>
+
+		<h2 class="section-title" id="account-section">Thành Viên TTDSHOP</h2>
+		<div class="account-container">
+			
+			<div class="form-box">
+				<h3>Đăng Nhập</h3>
+				<div class="form-group">
+					<label for="login-user">Tên đăng nhập / Email:</label>
+					<input type="text" id="login-user" placeholder="Nhập tài khoản...">
+				</div>
+				<div class="form-group">
+					<label for="login-pass">Mật khẩu:</label>
+					<input type="password" id="login-pass" placeholder="Nhập mật khẩu...">
+				</div>
+				<button class="submit-btn" onclick="login()">Đăng Nhập</button>
+			</div>
+
+			<div class="form-box">
+				<h3>Đăng Ký Tài Khoản</h3>
+				<form id="registerForm" onsubmit="register(event)">
+					<div class="form-group">
+						<label for="reg-user">Tên đăng nhập:</label>
+						<input type="text" id="reg-user" required placeholder="Ví dụ: nguyenvana">
+					</div>
+					
+					<div class="form-group">
+						<label for="reg-email">Địa chỉ Email:</label>
+						<input type="email" id="reg-email" required placeholder="Ví dụ: ana@gmail.com">
+					</div>
+
+					<div class="form-group">
+						<label>Giới tính:</label>
+						<div class="radio-group">
+							<input type="radio" id="gender-male" name="gender" value="Nam" checked>
+							<label for="gender-male">Nam</label>
+							<input type="radio" id="gender-female" name="gender" value="Nữ">
+							<label for="gender-female">Nữ</label>
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="reg-city">Khu vực mua hàng gần nhất:</label>
+						<select id="reg-city">
+							<option value="Hà Nội">Hà Nội</option>
+							<option value="TP. Hồ Chí Minh">TP. Hồ Chí Minh</option>
+							<option value="Đà Nẵng">Đà Nẵng</option>
+							<option value="Vũng Tàu">Vũng Tàu</option>
+							<option value="Đồng Nai">Đồng Nai</option>
+						</select>
+					</div>
+
+					<div class="form-group">
+						<label for="reg-note">Yêu cầu đặc biệt / Ghi chú thành viên:</label>
+						<textarea id="reg-note" rows="3" placeholder="Nhập cấu hình máy mong muốn tại đây..."></textarea>
+					</div>
+
+					<div class="form-group">
+						<div class="checkbox-group">
+							<input type="checkbox" id="agree" required>
+							<label for="agree">Tôi đồng ý nhận thông tin khuyến mãi công nghệ từ TTDSHOP</label>
+						</div>
+					</div>
+
+					<button type="submit" class="submit-btn">Đăng Ký Ngay</button>
+				</form>
+			</div>
+		</div>
+	</main>
+
+	<div id="cartModal" class="cart-modal">
+		<div class="cart-modal-content">
+			<span class="close-cart" onclick="closeCartModal()">&times;</span>
+			<h3>🛒 Giỏ Hàng Của Bạn</h3>
+			<hr style="border: 1px solid #e2e8f0; margin-bottom: 15px;">
+			
+			<div class="cart-items-list" id="cartItemsList"></div>
+
+			<div class="shipping-discount-block">
+				<div class="form-group-cart">
+					<label for="cart-shipping-location">📍 Khu vực giao hàng (Tính phí ship):</label>
+					<select id="cart-shipping-location" onchange="updateCartUI()">
+						<option value="Hồ Chí Minh">TP. Hồ Chí Minh (Gần shop - Ship 50k)</option>
+						<option value="Bình Dương">Bình Dương / Đồng Nai (Tầm trung - Ship 70k)</option>
+						<option value="Hà Nội">Hà Nội / Miền Bắc (Xa - Ship 100k)</option>
+						<option value="Tỉnh khác">Các tỉnh thành khác (Ship 85k)</option>
+					</select>
+				</div>
+
+				<div class="form-group-cart">
+					<label for="coupon-code">🎁 Mã ưu đãi thành viên mới:</label>
+					<div class="coupon-input-group">
+						<input type="text" id="coupon-code" placeholder="Nhập mã ưu đãi...">
+						<button type="button" onclick="applyCoupon()">Áp dụng</button>
+					</div>
+					<small id="coupon-message" style="display:block; margin-top:4px; font-weight:600;"></small>
+				</div>
+			</div>
+
+			<div class="detail-address-block">
+				<label for="customer-name">👤Tên người nhận:</label>
+				<input type="text" id="customer-name" placeholder="Nhập họ và tên đầy đủ">
+				<br><br>
+				<label for="cart-detail-address">🏠 Địa chỉ nhận hàng chi tiết (Số nhà, tên đường, phường/xã, quận/huyện):</label>
+				<input type="text" id="cart-detail-address" placeholder="Ví dụ: 123 Đường ABC, Phường 11, Quận 10...">
+			</div>
+
+			<div class="checkout-summary" id="checkoutSummary">
+				<div class="summary-line">
+					<span>Tổng tiền hàng:</span>
+					<span id="totalItemsPrice">0 đ</span>
+				</div>
+				<div class="summary-line">
+					<span>Phí vận chuyển:</span>
+					<span id="shippingFee">50.000 đ</span>
+				</div>
+				<div class="summary-line">
+					<span>Giảm giá thành viên mới:</span>
+					<span id="discountPrice" style="color: #22c55e;">0 đ</span>
+				</div>
+				<hr style="border: 0.5px dashed #cbd5e1; margin: 10px 0;">
+				<div class="summary-line total-final">
+					<span>Tổng số tiền cần thanh toán:</span>
+					<strong id="finalTotalPrice">0 đ</strong>
+				</div>
+
+				<div class="payment-methods">
+					<h4>Chọn phương thức thanh toán:</h4>
+					<div class="methods-group">
+						<label class="method-item">
+							<input type="radio" name="paymentMethod" value="Tiền mặt" checked onchange="togglePaymentDetails()">
+							<span>💵 Tiền mặt khi nhận hàng (COD)</span>
+						</label>
+						
+						<label class="method-item">
+							<input type="radio" name="paymentMethod" value="Chuyển khoản Ngân hàng" onchange="togglePaymentDetails()">
+							<span>🏦 Chuyển khoản Ngân hàng (Internet Banking)</span>
+						</label>
+						<div id="bank-select-wrapper" class="sub-payment-options" style="display:none;">
+							<h4 style="text-align:center;margin-bottom:10px;">Quét mã QR để chuyển khoản</h4>
+							<div style="text-align:center;">
+								<img src="image/maQR.jpg" alt="QR Thanh Toán" style="width:250px;border-radius:10px;border:1px solid #ddd;">
+							</div>
+							<div style="margin-top:10px;text-align:center;">
+								<p><strong>Ngân hàng:</strong> Vietcombank</p>
+								<p><strong>Chủ TK:</strong> ĐOÀN THÁI THÙY DƯƠNG</p>
+								<p><strong>Số TK:</strong> 1042241305</p>
+								<p><strong>Nội dung:</strong> MUA DO DIEN TU TAI TTDSHOP</p>
+							</div>
+							<div id="transfer-status" style="margin-top:15px; text-align:center; color:#dc2626; font-weight:bold;">❌ Chưa thanh toán</div>
+							<button type="button" onclick="fakeTransferSuccess()" style="width:100%; margin-top:10px; background:#16a34a; color:white; border:none; padding:10px; border-radius:6px; cursor:pointer; font-weight:bold;">✔ Tôi đã chuyển khoản</button>
+							<input type="checkbox" id="confirm-transfer-check" style="display:none;">
+						</div>
+
+						<label class="method-item">
+							<input type="radio" name="paymentMethod" value="Mua hàng trả góp" onchange="togglePaymentDetails()">
+							<span>📊 Mua hàng trả góp (Cần xác thực cá nhân)</span>
+						</label>
+						<div id="installment-wrapper" class="sub-payment-options" style="display: none;">
+							<div style="margin-bottom: 8px;">
+								<label for="installment-cccd">💳 Số CCCD định danh (12 số):</label>
+								<input type="text" id="installment-cccd" placeholder="Nhập số CCCD...">
+							</div>
+							<div style="margin-bottom: 8px;">
+								<label for="installment-phone">📱 Số điện thoại liên kết:</label>
+								<input type="tel" id="installment-phone" placeholder="Nhập số điện thoại...">
+							</div>
+							<div style="margin-bottom: 8px;">
+								<label>👤 Xác thực khuôn mặt (eKYC):</label>
+								<div style="display: flex; align-items: center; gap: 10px; margin-top: 4px;">
+									<button type="button" id="btn-ekyc" onclick="startFakeEKYC()" style="background:#00a6a6; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-weight:600; font-size:12px;">📷 Bắt đầu quét mặt</button>
+									<span id="ekyc-status" style="font-size:12px; font-weight:bold; color:#dc2626;">Chưa quét</span>
+								</div>
+							</div>
+							<div style="margin-bottom: 8px;">
+								<label for="installment-type">Hình thức tổ chức duyệt vay:</label>
+								<select id="installment-type">
+									<option value="Qua Home Credit">Qua Home Credit</option>
+									<option value="Qua HD Saison">Qua HD Saison</option>
+									<option value="Qua FE Credit">Qua FE Credit</option>
+								</select>
+							</div>
+							<div>
+								<label for="installment-months">Kỳ hạn vay trả góp:</label>
+								<select id="installment-months">
+									<option value="3 tháng">3 tháng (Lãi suất 0%)</option>
+									<option value="6 tháng">6 tháng</option>
+									<option value="12 tháng">12 tháng</option>
+								</select>
+							</div>
+						</div>
+
+						<label class="method-item">
+							<input type="radio" name="paymentMethod" value="Ví điện tử MoMo" onchange="togglePaymentDetails()">
+							<span>🔮 Thanh toán qua Ví điện tử MoMo</span>
+						</label>
+						<div id="momo-wrapper" class="sub-payment-options" style="display: none;">
+							<p style="font-size:12px; color:#c026d3; font-weight:600;">Vui lòng chuyển tiền qua MoMo vào SĐT của shop: 0123.456.789</p>
+							<label class="checkbox-group" style="margin-top: 5px; color: #dc2626; font-weight:600; display: flex; align-items: center; gap: 5px;">
+								<input type="checkbox" id="confirm-momo-check"> Tôi xác nhận ĐÃ CHUYỂN TIỀN trên MoMo
+							</label>
+						</div>
+
+						<label class="method-item">
+							<input type="radio" name="paymentMethod" value="Ví điện tử ZaloPay" onchange="togglePaymentDetails()">
+							<span>💚 Thanh toán qua Ví điện tử ZaloPay</span>
+						</label>
+						<div id="zalopay-wrapper" class="sub-payment-options" style="display: none;">
+							<p style="font-size:12px; color:#16a34a; font-weight:600;">Vui lòng chuyển tiền qua ZaloPay vào SĐT của shop: 0123.456.789</p>
+							<label class="checkbox-group" style="margin-top: 5px; color: #dc2626; font-weight:600; display: flex; align-items: center; gap: 5px;">
+								<input type="checkbox" id="confirm-zalopay-check"> Tôi xác nhận ĐÃ CHUYỂN TIỀN trên ZaloPay
+							</label>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="cart-footer">
+				<button class="pay-btn" onclick="processPayment()">Xác Nhận Thanh Toán</button>
+			</div>
+		</div>
+	</div>
+
+	<footer>
+		<p><strong>TTDSHOP - Công Nghệ Cho Mọi Nhà</strong></p>
+		<p>Họ tên: Đoàn Thái Thùy Dương | Lớp: CD25TKDH | Địa chỉ: Đô Lương, P.11, TP HCM | SĐT: 0123.456.789</p>
+		<p>Website tin tức công nghệ: <a href="https://techcrunch.com" target="_blank">techcrunch.com</a></p>
+	</footer>
+</body>
+</html>
